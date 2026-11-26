@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211c19">
+  <meta name="description" content="An interactive, photo-inspired 3D living room with Sally and Olivia.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <title>Sally &amp; Olivia | The Living Room</title>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div><div class="brand-title">Sally <i>&amp;</i> Olivia</div><div class="brand-subtitle">THE LIVING ROOM</div></div>
+    </div>
+    <div class="session"><span id="status-dot"></span><span id="session">Loading room</span></div>
+  </header>
+  <main class="studio">
+    <section class="stage" aria-label="3D living room">
+      <div id="viewport" role="img" aria-label="An interactive stylized 3D reconstruction of the living room"></div>
+      <div class="stage-top">
+        <div class="camera-label"><span aria-hidden="true">◉</span> <span id="camera-label">Room view</span></div>
+        <button id="fullscreen" class="icon-button" type="button" title="Fullscreen" aria-label="Fullscreen"></button>
+      </div>
+      <div id="error" class="error" hidden></div>
+      <div class="caption-wrap"><div id="caption" class="caption" hidden><strong id="speaker"></strong><span id="line"></span></div></div>
+      <div class="stage-bottom">
+        <div><strong id="scene-name">A quiet afternoon</strong><span id="scene-detail">Sally and Olivia settle in on the sofa.</span></div>
+        <span class="orbit-hint">Drag to orbit <b>·</b> Scroll to zoom</span>
+      </div>
+      <div class="transport">
+        <button id="play" class="icon-button" type="button" aria-label="Pause simulation" title="Pause (Space)"></button>
+        <button id="restart" class="icon-button" type="button" aria-label="Restart scene" title="Restart scene"></button>
+        <span id="time" class="time">0:00</span>
+        <input id="timeline" type="range" min="0" max="1000" value="0" aria-label="Seek within scene">
+        <span id="duration" class="time">0:00</span>
+      </div>
+    </section>
+    <aside class="panel" aria-label="Simulation controls">
+      <section>
+        <div class="section-heading"><h1>Scene controls</h1><span class="eyebrow">LIVE SIMULATION</span></div>
+        <p class="section-description">Choose a moment to unfold in the living room.</p>
+        <div id="scene-list" class="scene-list"></div>
+      </section>
+      <section class="panel-section">
+        <h2>Camera</h2>
+        <div class="camera-grid" id="camera-controls" role="group" aria-label="Camera presets">
+          <button type="button" data-camera="room" aria-pressed="true">Room</button>
+          <button type="button" data-camera="sofa" aria-pressed="false">Sofa</button>
+          <button type="button" data-camera="side" aria-pressed="false">Side</button>
+        </div>
+      </section>
+      <section class="panel-section settings">
+        <h2>Playback</h2>
+        <div class="setting"><span>Autoplay scenes</span><button id="autoplay" class="switch" type="button" role="switch" aria-checked="true" aria-label="Autoplay scenes"></button></div>
+        <div class="setting"><span>Dialogue captions</span><button id="captions" class="switch" type="button" role="switch" aria-checked="true" aria-label="Dialogue captions"></button></div>
+        <label class="setting" for="speed"><span>Playback speed</span><select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></label>
+      </section>
+    </aside>
+  </main>
+  <footer><span>Photo-inspired 3D reconstruction</span><span>Space to play or pause</span></footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

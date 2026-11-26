@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Sally & Olivia | The Living Room",
+  "short_name": "Sally & Olivia",
+  "description": "Explore a photo-inspired 3D living room with Sally and Olivia.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#211c19",
+  "theme_color": "#211c19",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

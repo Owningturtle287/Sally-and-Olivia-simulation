@@ -1,0 +1,48 @@
+name: Deploy simulation to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Publish to Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Add the mobile link to the run summary
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          printf '## Sally & Olivia\n\n[Open the simulation](%s)\n\nOn iPhone, open in Safari and choose Share → Add to Home Screen. On Android, open in Chrome and choose Add to Home screen or Install app.\n' "$PAGE_URL" >> "$GITHUB_STEP_SUMMARY"
